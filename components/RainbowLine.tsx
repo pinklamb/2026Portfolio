@@ -103,6 +103,7 @@ export function RainbowLine() {
     let visible = true;
 
     const resize = () => {
+      canvas.style.top = `${lineTop(canvas.clientWidth)}px`;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(canvas.clientWidth * dpr);
       canvas.height = Math.round(canvas.clientHeight * dpr);

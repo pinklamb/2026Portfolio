@@ -10,7 +10,11 @@ const ROLL = 0.45;
 const FRICTION = 0.985;
 
 /** Circles shrink on narrow screens so they fit on phones. */
-export const screenScale = (w: number) => Math.max(0.45, Math.min(1, w / 1440));
+/** Circle size: smaller on narrow screens, and on short laptop screens (phones keep their width-based size). */
+export function screenScale(w: number) {
+  const h = typeof window === 'undefined' || w <= 860 ? 900 : window.innerHeight;
+  return Math.max(0.45, Math.min(1, w / 1440, h / 950));
+}
 
 /** Starting spots: a row across the top, staggered in three heights. */
 export function startBall(i: number, baseRadius: number, w: number): Ball {

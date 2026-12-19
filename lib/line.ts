@@ -1,14 +1,22 @@
 // The rainbow line's curve, shared by the WebGL shader (RainbowLine) and the circles' physics (Phase 4),
 // so the circles sit exactly on the line that's drawn.
 
-/** Where the line's canvas sits inside the hero, in CSS pixels: higher on phones, so the circles rest just
- * under the text. Must match RainbowLine.module.css. */
-export const LINE_TOP = 330;
 export const LINE_TOP_PHONE = 150;
 export const PHONE_MAX = 860;
 export const LINE_HEIGHT = 900;
-export const lineTop = (w: number) => (w <= PHONE_MAX ? LINE_TOP_PHONE : LINE_TOP);
 export const Y_SCALE = 0.3;
+const LOWEST = LINE_HEIGHT / 2 + Y_SCALE * (LINE_HEIGHT / 2); // the line's lowest point, below its canvas top
+
+/**
+ * Where the line's canvas sits inside the hero, in CSS pixels. Phones: fixed, just under the text.
+ * Desktop: high enough that the line's lowest point (and the circles on it) stays inside the window,
+ * between 40px and 280px. RainbowLine sets its canvas to this.
+ */
+export function lineTop(w: number) {
+  if (w <= PHONE_MAX) return LINE_TOP_PHONE;
+  const h = typeof window === 'undefined' ? 900 : window.innerHeight;
+  return Math.round(Math.min(280, Math.max(40, h - LOWEST - 50)));
+}
 
 /** The line's height (from the top of the hero) and slope at x, for a hero `w` wide, at time `t`. */
 export function lineAt(w: number, x: number, t: number) {
