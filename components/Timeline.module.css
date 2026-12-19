@@ -28,7 +28,9 @@
 
 /* Each card sticks a little lower than the one before, so they pile up as you scroll. */
 .card {
+  --stick: calc(80px + var(--i) * 18px);
   position: sticky;
+  top: var(--fit, var(--stick));
   display: grid;
   grid-template-columns: 1fr 1.3fr;
   gap: 48px;
@@ -140,10 +142,8 @@
     font-size: 40px;
   }
 
-  /* On phones the cards are taller than the screen, so they scroll normally instead of stacking. */
   .card {
-    position: relative;
-    top: auto !important;
+    --stick: calc(64px + var(--i) * 10px);
     grid-template-columns: 1fr;
     gap: 20px;
     padding: 28px 22px;
