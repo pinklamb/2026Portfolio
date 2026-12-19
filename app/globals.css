@@ -1,0 +1,99 @@
+/* Colours from the rebuild guide's reference values. Every section stays black, so there is no seam. */
+:root {
+  --bg: #000;
+  --text: #f4f1ee;
+  --blurb: #e8e4df;
+  --hint: #bdb7ae;
+  --asterisk: #d9786f;
+  --contact: #9e3a33;
+  --ink-dark: #14110d;
+  --button-ink: #0b0b0b;
+  --nav-h: 56px;
+  --gutter: 40px;
+  --breakpoint-mobile: 860px; /* for reference: media queries can't read variables */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+section {
+  background: var(--bg);
+}
+
+/* Small labels like "Milestone" and "Resume (PDF)". */
+.label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --gutter: 20px;
+  }
+}
+
+/* Keyboard: every link and button shows a ring when tabbed to. */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Hidden on screen, still read by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The circled arrow image, tinted with currentColor so it matches any card. */
+.arrow {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  vertical-align: -0.06em;
+  background: currentColor;
+  mask: url('/icons/arrow.png') center / contain no-repeat;
+}
