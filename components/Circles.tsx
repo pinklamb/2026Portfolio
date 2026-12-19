@@ -8,14 +8,16 @@ import { type Ball, screenScale, startBall, step } from '@/lib/physics';
 import { afterLoad } from '@/lib/afterLoad';
 import styles from './Circles.module.css';
 
-const CLICK_PX = 5; // a press that moves less than this is a click
+const CLICK_PX = 5; // a mouse press that moves less than this is a click
+const TAP_PX = 16; // fingers wobble more, so a touch gets more room
+const TAP_MS = 350; // and any quick touch counts as a tap
 const SETTLE_STEPS = 900; // frames of physics run at once when motion is reduced
 const LOOKS: Look[] = CIRCLES.map((c) => {
   const card = TIMELINE.find((t) => t.id === c.card)!;
   return { ...c, background: card.background, text: card.text };
 });
 
-type Drag = { ball: Ball; look: Look; dx: number; dy: number; startX: number; startY: number; moved: number; lastX: number; lastY: number };
+type Drag = { ball: Ball; look: Look; dx: number; dy: number; startX: number; startY: number; moved: number; lastX: number; lastY: number; touch: boolean; at: number };
 
 /** The circle under a point, topmost (last drawn) first. */
 function hit(balls: Ball[], x: number, y: number) {
@@ -79,7 +81,7 @@ export function Circles({ onPress }: { onPress: () => void }) {
       ball.vx = ball.vy = 0;
       balls.push(balls.splice(i, 1)[0]); // bring it to the front
       looks.push(looks.splice(i, 1)[0]);
-      drag = { ball, look: looks[looks.length - 1], dx: ball.x - p.x, dy: ball.y - p.y, startX: p.x, startY: p.y, moved: 0, lastX: p.x, lastY: p.y };
+      drag = { ball, look: looks[looks.length - 1], dx: ball.x - p.x, dy: ball.y - p.y, startX: p.x, startY: p.y, moved: 0, lastX: p.x, lastY: p.y, touch: e.pointerType !== 'mouse', at: performance.now() };
       canvas.setPointerCapture(e.pointerId);
       canvas.dataset.dragging = '';
       pressRef.current();
@@ -100,10 +102,15 @@ export function Circles({ onPress }: { onPress: () => void }) {
       drag.lastY = p.y;
       drag.moved = Math.max(drag.moved, Math.hypot(p.x - drag.startX, p.y - drag.startY));
     };
-    const up = () => {
+    const isTap = (d: Drag) =>
+      d.touch ? d.moved < TAP_PX || (d.moved < TAP_PX * 3 && performance.now() - d.at < TAP_MS) : d.moved < CLICK_PX;
+    const up = (e: PointerEvent) => {
       if (!drag) return;
       drag.ball.held = false;
-      if (drag.moved < CLICK_PX) open(drag.look);
+      if (e.type === 'pointerup' && isTap(drag)) {
+        drag.ball.vx = drag.ball.vy = 0; // a tap shouldn't fling it
+        open(drag.look);
+      }
       drag = null;
       delete canvas.dataset.dragging;
     };
