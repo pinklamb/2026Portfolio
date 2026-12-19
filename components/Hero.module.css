@@ -8,7 +8,7 @@
 /* pointer-events: none so the circles (Phase 4) can be dragged behind the text; the button turns them back on. */
 .text {
   position: absolute;
-  top: 170px;
+  top: clamp(90px, 22vh, 170px); /* closer to the top on short laptop screens, to leave room for the circles */
   left: 50%;
   z-index: 2;
   width: min(100% - 2 * var(--gutter), 900px);
@@ -18,7 +18,7 @@
 }
 
 .name {
-  font-size: min(9vw, 128px);
+  font-size: min(9vw, 128px, 13.5vh);
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.045em;
@@ -69,11 +69,15 @@
 .hint {
   font-size: 13px;
   color: var(--hint);
-  transition: opacity 0.4s, visibility 0.4s;
+  transition: opacity 0.4s, color 0.4s, visibility 0.4s;
+  will-change: opacity; /* its own layer, so phone browsers repaint it while the canvases animate */
 }
 
-.hint[data-hidden] {
+/* Hidden on the first press or drag of a circle. The colour change makes the words repaint too, not just the asterisk. */
+.hint[data-hidden],
+.hint[data-hidden] .asterisk {
   opacity: 0;
+  color: transparent;
   visibility: hidden;
 }
 

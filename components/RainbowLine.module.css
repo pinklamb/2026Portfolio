@@ -3,7 +3,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 330px;
+  top: 280px; /* RainbowLine.tsx moves it to lineTop() in lib/line.ts */
   width: 100%;
   height: 900px;
   opacity: 0.6;
