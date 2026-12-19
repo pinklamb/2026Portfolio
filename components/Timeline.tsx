@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { TIMELINE, type TimelineItem } from '@/lib/data';
 import { Arrow } from './Arrow';
+import { StickyFit } from './StickyFit';
 import styles from './Timeline.module.css';
 
 function Card({ item, index }: { item: TimelineItem; index: number }) {
@@ -8,7 +9,8 @@ function Card({ item, index }: { item: TimelineItem; index: number }) {
     <article
       id={item.id}
       className={styles.card}
-      style={{ background: item.background, color: item.text, top: `calc(80px + ${index} * 18px)` }}
+      style={{ background: item.background, color: item.text, '--i': index } as React.CSSProperties}
+      data-card
       aria-labelledby={`${item.id}-title`}
     >
       <div className={styles.left}>
@@ -55,6 +57,7 @@ export function Timeline() {
       <div className={styles.cards}>
         {TIMELINE.map((item, i) => <Card key={item.id} item={item} index={i} />)}
       </div>
+      <StickyFit selector="[data-card]" />
     </section>
   );
 }
