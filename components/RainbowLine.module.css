@@ -1,0 +1,20 @@
+/* Starts below the name and fades into black at the bottom, so there's no hard edge. */
+.line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 330px;
+  width: 100%;
+  height: 900px;
+  opacity: 0.6;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 60%, transparent 95%);
+  mask-image: linear-gradient(#000 60%, transparent 95%);
+}
+
+/* Phones: higher, to match LINE_TOP_PHONE in lib/line.ts. */
+@media (max-width: 860px) {
+  .line {
+    top: 150px;
+  }
+}

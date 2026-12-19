@@ -1,0 +1,25 @@
+/* Over the hero, a little taller than it: the line dips to about 915px on wide screens. */
+.circles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 940px;
+  touch-action: pan-y; /* touches on a circle are stopped in Circles.tsx, so they drag instead of scroll */
+}
+
+.circles[data-over] {
+  cursor: grab;
+}
+
+.circles[data-dragging] {
+  cursor: grabbing;
+}
+
+/* Phones: the line sits higher (lib/line.ts), so the canvas can be shorter, matching the hero. */
+@media (max-width: 860px) {
+  .circles {
+    height: 780px;
+  }
+}

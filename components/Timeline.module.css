@@ -1,0 +1,159 @@
+.timeline {
+  position: relative;
+  z-index: 2; /* above the circles' canvas, which hangs a little past the hero */
+  background: transparent; /* lets the line's glow fade out behind it instead of stopping at a hard edge */
+  padding: 120px var(--gutter) 160px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--hint);
+}
+
+.heading {
+  margin-top: 10px;
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.cards {
+  display: grid;
+  gap: 28px;
+  margin-top: 48px;
+}
+
+/* Each card sticks a little lower than the one before, so they pile up as you scroll. */
+.card {
+  position: sticky;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 48px;
+  min-height: 380px;
+  padding: 44px 48px;
+  border-radius: 24px;
+  box-shadow: 0 -24px 48px rgba(0, 0, 0, 0.55);
+  scroll-margin-top: 80px;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+}
+
+.kind {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.title {
+  margin-top: 12px;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.dates {
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.summary {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.bullets {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 24px;
+}
+
+.bullets li > :global(.arrow) {
+  position: absolute;
+  top: 0.22em;
+  width: 1em;
+  height: 1em;
+  left: 0;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.links a {
+  text-underline-offset: 4px;
+}
+
+.links a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.shot {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-top: 32px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.shot img {
+  object-fit: cover;
+  object-position: top;
+}
+
+@media (max-width: 860px) {
+  .timeline {
+    padding-top: 80px;
+  }
+
+  .heading {
+    font-size: 40px;
+  }
+
+  /* On phones the cards are taller than the screen, so they scroll normally instead of stacking. */
+  .card {
+    position: relative;
+    top: auto !important;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 22px;
+  }
+
+  .title {
+    font-size: 40px;
+  }
+
+  .dates {
+    padding-top: 12px;
+  }
+}

@@ -1,0 +1,41 @@
+.contact {
+  padding: 120px var(--gutter) 48px;
+  background: var(--contact);
+  color: #fff;
+}
+
+.big {
+  display: inline-block;
+  font-size: min(14vw, 180px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+}
+
+.big:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.08em;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.links a {
+  text-underline-offset: 4px;
+}
+
+.copy {
+  margin-top: 96px;
+  font-size: 13px;
+  opacity: 0.8;
+}
