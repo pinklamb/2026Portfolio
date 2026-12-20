@@ -16,14 +16,14 @@ const half = (w: number) => Math.min(w, LINE_HEIGHT) / 2;
 
 /**
  * Fits the line below the hero text and inside the window. Its peak stays far enough under the text
- * (`textBottom`) for the biggest circle (`radius`) to sit on it without covering the text, and its lowest
- * point stays above `bottom`. When there isn't room for both, the wave flattens; if that still isn't
+ * (`textBottom`) for the biggest circle (`radius`), floating about half above it, not to cover the text, and its
+ * lowest point stays high enough above `bottom` for the half under the water to show. When there isn't room for both, the wave flattens; if that still isn't
  * enough, the text wins and the lowest circles may dip off the bottom.
  */
 export function fitLine(w: number, bottom: number, textBottom: number, radius: number) {
   const m = half(w);
-  const peak = textBottom + radius * 1.7 + 8; // highest the line may go (circles there are rarely the biggest)
-  const low = bottom - 24; // lowest it may go
+  const peak = textBottom + radius * 1.05 + 8; // highest the line may go (circles there are rarely the biggest)
+  const low = bottom - radius * 0.8 - 16; // lowest it may go, leaving room for the circles' lower halves
   const amp = Math.min(MAX_WAVE * m, Math.max(MIN_WAVE * m, (low - peak) / 2));
   const top = Math.max(Math.min(MAX_TOP, low - LINE_HEIGHT / 2 - amp), peak - LINE_HEIGHT / 2 + amp);
   lineFit.top = Math.round(top);

@@ -1,15 +1,15 @@
-// The circles' physics: gravity, walls, pushing apart, and sitting on the rainbow line (values from the build guide).
+// The circles' physics: the rainbow line is water. Circles fall in, sink, get pushed back up and bob about half under,
+// drifting along the waves. They also bounce off the edges and push each other apart.
 import { lineAt } from './line';
 
 export type Ball = { x: number; y: number; vx: number; vy: number; r: number; held: boolean };
 
-const GRAVITY = 0.45;
+const GRAVITY = 0.35;
+const FLOAT = 0.8; // push up when fully under; floats where FLOAT × share under = GRAVITY (a bit under half)
+const WATER = 0.94; // the water slows them down
+const DRIFT = 0.08; // how much the waves carry them sideways
 const WALL_BOUNCE = 0.5;
-const LINE_BOUNCE = 0.3;
-const ROLL = 0.45;
-const FRICTION = 0.985;
 
-/** Circles shrink on narrow screens so they fit on phones. */
 /** Circle size: smaller on narrow screens, and on short laptop screens (phones keep their width-based size). */
 export function screenScale(w: number) {
   const h = typeof window === 'undefined' || w <= 860 ? 900 : window.innerHeight;
@@ -52,21 +52,22 @@ function separate(a: Ball, b: Ball) {
   }
 }
 
-/** The line is a floor: a circle below it is lifted onto it, bounces a little and rolls down its slope. */
-function onLine(b: Ball, w: number, t: number) {
-  const line = lineAt(w, b.x, t);
-  if (b.y + b.r <= line.y) return;
-  b.y = line.y - b.r;
-  if (b.vy > 0) b.vy = -b.vy * LINE_BOUNCE;
-  b.vx += ROLL * line.slope;
-  b.vx *= FRICTION;
+/** Gravity, plus floating: the more of the circle is under the line, the harder it's pushed up, and the water slows it. */
+function float(b: Ball, w: number, t: number) {
+  const surface = lineAt(w, b.x, t);
+  const under = Math.min(1, Math.max(0, (b.y + b.r - surface.y) / (2 * b.r)));
+  b.vy += GRAVITY - FLOAT * under;
+  if (under > 0) {
+    b.vx = (b.vx + surface.slope * DRIFT) * WATER;
+    b.vy *= WATER;
+  }
 }
 
 /** One frame for every circle in a canvas `w` × `h`, with the line at time `t`. */
 export function step(balls: Ball[], w: number, h: number, t: number) {
   for (const b of balls) {
     if (b.held) continue;
-    b.vy += GRAVITY;
+    float(b, w, t);
     b.x += b.vx;
     b.y += b.vy;
     walls(b, w, h);
@@ -74,5 +75,4 @@ export function step(balls: Ball[], w: number, h: number, t: number) {
   for (let i = 0; i < balls.length; i++) {
     for (let j = i + 1; j < balls.length; j++) separate(balls[i], balls[j]);
   }
-  for (const b of balls) if (!b.held) onLine(b, w, t);
 }

@@ -1,11 +1,11 @@
 // All the site's content lives here, so the components only read from it.
 // Colours and sizes come from the rebuild guide; the words come from the Dec 2026 resume (public/resume.pdf).
 
-/** The landing text. The blurb is the first line of the resume's summary. */
+/** The landing text. */
 export const HERO = {
   name: ['Chanelle', 'Legrand'],
   blurb:
-    'AI-focused full-stack engineer who ships autonomous LLM agents end to end: architecture, cloud deployment, evaluation, and observability.',
+    'Full-stack software engineer who thrives on organizing complex systems: turning messy data into clean, reliable pipelines and optimizing cloud and DevOps infrastructure.',
   hint: 'Drag the circles around, or click one to open it',
 };
 
@@ -174,7 +174,7 @@ export const TIMELINE: TimelineItem[] = [
     background: '#d9d2c5',
     text: '#14110d',
     summary:
-      'Looking for full-time Founding Engineer, AI Engineer, AI Product Engineer, or Full-Stack Engineer roles at early-stage startups, or on any team where I can contribute with high autonomy.',
+      'Looking for full-time Founding Engineer or Full-Stack/Backend roles at early-stage startups, or on any team where I can contribute with high autonomy.',
     bullets: [],
   },
 ];
