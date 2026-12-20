@@ -1,28 +1,43 @@
-// The rainbow line's curve, shared by the WebGL shader (RainbowLine) and the circles' physics (Phase 4),
+// The rainbow line's curve, shared by the WebGL shader (RainbowLine) and the circles' physics,
 // so the circles sit exactly on the line that's drawn.
 
-export const LINE_TOP_PHONE = 150;
-export const PHONE_MAX = 860;
 export const LINE_HEIGHT = 900;
-export const Y_SCALE = 0.3;
-const LOWEST = LINE_HEIGHT / 2 + Y_SCALE * (LINE_HEIGHT / 2); // the line's lowest point, below its canvas top
+const MAX_WAVE = 0.3; // the wave's height, as a share of half the line's width
+const MIN_WAVE = 0.1; // flattest it gets, on short screens
+const MAX_TOP = 280; // never lower than this, on tall screens
 
 /**
- * Where the line's canvas sits inside the hero, in CSS pixels. Phones: fixed, just under the text.
- * Desktop: high enough that the line's lowest point (and the circles on it) stays inside the window,
- * between 40px and 280px. RainbowLine sets its canvas to this.
+ * Where the line sits (its canvas top, in CSS pixels from the top of the hero) and how tall its wave is.
+ * fitLine() sets it from the page's layout; RainbowLine and the physics read it every frame.
  */
-export function lineTop(w: number) {
-  if (w <= PHONE_MAX) return LINE_TOP_PHONE;
-  const h = typeof window === 'undefined' ? 900 : window.innerHeight;
-  return Math.round(Math.min(280, Math.max(40, h - LOWEST - 50)));
+export const lineFit = { top: MAX_TOP, wave: MAX_WAVE };
+
+const half = (w: number) => Math.min(w, LINE_HEIGHT) / 2;
+
+/**
+ * Fits the line below the hero text and inside the window. Its peak stays far enough under the text
+ * (`textBottom`) for the biggest circle (`radius`) to sit on it without covering the text, and its lowest
+ * point stays above `bottom`. When there isn't room for both, the wave flattens; if that still isn't
+ * enough, the text wins and the lowest circles may dip off the bottom.
+ */
+export function fitLine(w: number, bottom: number, textBottom: number, radius: number) {
+  const m = half(w);
+  const peak = textBottom + radius * 1.7 + 8; // highest the line may go (circles there are rarely the biggest)
+  const low = bottom - 24; // lowest it may go
+  const amp = Math.min(MAX_WAVE * m, Math.max(MIN_WAVE * m, (low - peak) / 2));
+  const top = Math.max(Math.min(MAX_TOP, low - LINE_HEIGHT / 2 - amp), peak - LINE_HEIGHT / 2 + amp);
+  lineFit.top = Math.round(top);
+  lineFit.wave = amp / m;
 }
+
+/** The line's canvas top. */
+export const lineTop = () => lineFit.top;
 
 /** The line's height (from the top of the hero) and slope at x, for a hero `w` wide, at time `t`. */
 export function lineAt(w: number, x: number, t: number) {
-  const m = Math.min(w, LINE_HEIGHT) / 2;
+  const m = half(w);
   const px = (x - w / 2) / m;
-  return { y: lineTop(w) + LINE_HEIGHT / 2 + Y_SCALE * m * Math.sin(px + t), slope: Y_SCALE * Math.cos(px + t) };
+  return { y: lineFit.top + LINE_HEIGHT / 2 + lineFit.wave * m * Math.sin(px + t), slope: lineFit.wave * Math.cos(px + t) };
 }
 
 /** The line's clock. RainbowLine moves it on; the circles read it. A plain object, so no re-renders. */

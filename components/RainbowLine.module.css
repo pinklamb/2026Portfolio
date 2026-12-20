@@ -3,18 +3,11 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 280px; /* RainbowLine.tsx moves it to lineTop() in lib/line.ts */
+  top: 280px; /* RainbowLine.tsx moves it to where fitLine() in lib/line.ts puts it */
   width: 100%;
   height: 900px;
   opacity: 0.6;
   pointer-events: none;
   -webkit-mask-image: linear-gradient(#000 60%, transparent 95%);
   mask-image: linear-gradient(#000 60%, transparent 95%);
-}
-
-/* Phones: higher, to match LINE_TOP_PHONE in lib/line.ts. */
-@media (max-width: 860px) {
-  .line {
-    top: 150px;
-  }
 }
