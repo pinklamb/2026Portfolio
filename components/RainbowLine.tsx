@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { LINE_HEIGHT, Y_SCALE, lineAt, lineClock, lineTop } from '@/lib/line';
+import { LINE_HEIGHT, lineAt, lineClock, lineFit, lineTop } from '@/lib/line';
 import { afterLoad } from '@/lib/afterLoad';
 import styles from './RainbowLine.module.css';
 
@@ -54,15 +54,16 @@ function webglDraw(canvas: HTMLCanvasElement): Draw | null {
 
   const at = (name: string) => gl.getUniformLocation(program, name);
   gl.uniform1f(at('xScale'), 1.0);
-  gl.uniform1f(at('yScale'), Y_SCALE);
   gl.uniform1f(at('distortion'), 0.05);
   const resolution = at('resolution');
   const time = at('time');
+  const yScale = at('yScale');
 
   return (width, height) => {
     gl.viewport(0, 0, width, height);
     gl.uniform2f(resolution, width, height);
     gl.uniform1f(time, lineClock.t);
+    gl.uniform1f(yScale, lineFit.wave);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
 }
@@ -82,7 +83,7 @@ function canvasDraw(canvas: HTMLCanvasElement): Draw {
       ctx.strokeStyle = ctx.shadowColor = colour;
       ctx.beginPath();
       for (let x = 0; x <= w; x += 4) {
-        const y = lineAt(w, x, lineClock.t).y - lineTop(w) + (i - 1) * 1.5; // hero coords to canvas coords
+        const y = lineAt(w, x, lineClock.t).y - lineTop() + (i - 1) * 1.5; // hero coords to canvas coords
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
@@ -103,7 +104,6 @@ export function RainbowLine() {
     let visible = true;
 
     const resize = () => {
-      canvas.style.top = `${lineTop(canvas.clientWidth)}px`;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(canvas.clientWidth * dpr);
       canvas.height = Math.round(canvas.clientHeight * dpr);
@@ -111,6 +111,7 @@ export function RainbowLine() {
     };
     const tick = () => {
       if (!still.matches) lineClock.t += STEP;
+      if (canvas.style.top !== `${lineTop()}px`) canvas.style.top = `${lineTop()}px`;
       draw(canvas.width, canvas.height);
       frame = visible ? requestAnimationFrame(tick) : 0;
     };

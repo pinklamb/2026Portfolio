@@ -8,7 +8,7 @@
 /* pointer-events: none so the circles (Phase 4) can be dragged behind the text; the button turns them back on. */
 .text {
   position: absolute;
-  top: clamp(90px, 22vh, 170px); /* closer to the top on short laptop screens, to leave room for the circles */
+  top: clamp(72px, 12vh, 120px); /* high, so the circles below never cover the blurb */
   left: 50%;
   z-index: 2;
   width: min(100% - 2 * var(--gutter), 900px);
