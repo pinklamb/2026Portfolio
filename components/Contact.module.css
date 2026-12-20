@@ -4,7 +4,7 @@
   color: #fff;
 }
 
-.big {
+.contact .big {
   display: inline-block;
   font-size: min(14vw, 180px);
   font-weight: 700;
@@ -13,7 +13,7 @@
   text-decoration: none;
 }
 
-.big:hover {
+.contact .big:hover {
   text-decoration: underline;
   text-decoration-thickness: 0.06em;
   text-underline-offset: 0.08em;
@@ -38,4 +38,43 @@
   margin-top: 96px;
   font-size: 13px;
   opacity: 0.8;
+}
+
+/* The email menu: opens under the big Contact button or the address. Plain text links, no box. */
+.contact :global(.email) {
+  position: relative;
+  display: inline-block;
+}
+
+.contact button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.links button {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact :global(.email-menu):not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.contact :global(.email-menu) a,
+.contact :global(.email-menu) button {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

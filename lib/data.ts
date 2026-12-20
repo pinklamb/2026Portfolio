@@ -205,6 +205,7 @@ export const CIRCLES: Circle[] = [
 
 export const CONTACT = {
   email: 'chanellelegrand59@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/chanelle-legrand-4611bb211',
   github: 'https://github.com/pinklamb',
   resume: '/resume.pdf',
   place: 'Washington, DC',
