@@ -15,13 +15,13 @@ const LOOKS: Look[] = CIRCLES.map((c) => {
   return { ...c, background: card.background, text: card.text };
 });
 
-/** Reduced motion: run the physics ahead, so the circles start settled on the (still) line and nothing falls or rolls. */
+/** Reduced motion: run the physics ahead, so the circles start already floating on the (still) line and nothing falls. */
 function settle(balls: Ball[], w: number, h: number) {
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   for (let i = 0; i < SETTLE_STEPS; i++) step(balls, w, h, lineClock.t);
 }
 
-/** Draggable, throwable circles sitting on the rainbow line. A click opens that circle's card. */
+/** Draggable, throwable circles floating on the rainbow line. A click opens that circle's card. */
 export function Circles({ onPress }: { onPress: () => void }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const pressRef = useRef(onPress);
