@@ -1,0 +1,122 @@
+/* The arrows: halfway down the first screen, at its edges, in the site's cream. */
+.edition-arrow {
+  position: absolute;
+  top: calc(50% - 28px);
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: #e8e3d6;
+  opacity: 0.75;
+  transition: opacity 0.15s;
+}
+
+.edition-arrow:hover {
+  opacity: 1;
+}
+
+.edition-prev {
+  left: 12px;
+}
+
+.edition-next {
+  right: 12px;
+}
+
+/* The circled arrow image, tinted with the text colour; the left one is flipped. */
+.edition-arrow-icon {
+  width: 36px;
+  height: 36px;
+  background: currentColor;
+  mask: url('/icons/arrow.png') center / contain no-repeat;
+  -webkit-mask: url('/icons/arrow.png') center / contain no-repeat;
+}
+
+.edition-prev .edition-arrow-icon {
+  transform: rotate(180deg);
+}
+
+/* Just under the nav bar, over everything; fades in, stays a moment, fades out and is gone. */
+.version-flash {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  z-index: 200;
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: #e8e3d6;
+  pointer-events: none;
+  animation: version-flash 3.2s ease 0.3s both;
+}
+
+.version-flash span {
+  opacity: 0.4;
+}
+
+.version-flash .version-current {
+  opacity: 1;
+  color: #e07a5f;
+}
+
+@keyframes version-flash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+    visibility: visible;
+  }
+  15%,
+  75% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 768px) {
+  .edition-arrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  .edition-arrow-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .edition-prev {
+    left: 4px;
+  }
+
+  .edition-next {
+    right: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .version-flash {
+    animation-name: version-fade;
+    transform: translate(-50%, 0);
+  }
+
+  @keyframes version-fade {
+    0%,
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+    15%,
+    75% {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+}

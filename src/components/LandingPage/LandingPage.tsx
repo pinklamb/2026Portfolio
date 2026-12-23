@@ -1,6 +1,7 @@
 import Background from './Background/Background'
 import LeftInfo from './LeftInfo/LeftInfo'
 import RightInfo from './RightInfo/RightInfo'
+import { EditionArrows } from '../EditionNav/EditionNav'
 
 export default function LandingPage() {
   return (
@@ -13,6 +14,7 @@ export default function LandingPage() {
           <RightInfo />
         </div>
       </div>
+      <EditionArrows />
     </div>
   )
 }

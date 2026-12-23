@@ -6,6 +6,7 @@ import BottomBar from './components//LandingPage/BottomBar/BottomBar'
 import Projects from './components/Projects/Projects'
 import Resume from './components/Resume/Resume'
 import Contact from './components/Contact/Contact'
+import { VersionFlash } from './components/EditionNav/EditionNav'
 import './App.css'
 
 export default function App() {
@@ -29,6 +30,7 @@ export default function App() {
   
     <div className="app-container">
       <Navbar />
+      <VersionFlash />
       
       <section id="hero">
         <LandingPage />
