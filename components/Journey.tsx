@@ -1,0 +1,38 @@
+import { EDITIONS } from '@/lib/data';
+import styles from './Journey.module.css';
+
+/** One slide: a looping recording of the site and its name, linking to it. The copy used for the loop is hidden from screen readers and Tab. */
+function Slide({ index, copy }: { index: number; copy: boolean }) {
+  const e = EDITIONS[index];
+  return (
+    <li className={styles.slide} aria-hidden={copy || undefined}>
+      <a href={e.url} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined}>
+        <span className={styles.shot}>
+          <video src={e.video} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+        </span>
+        <span className={styles.name}>
+          <b>{e.edition}</b>
+          <span className={styles.url}>{e.url.replace('https://', '')}</span>
+        </span>
+      </a>
+    </li>
+  );
+}
+
+/**
+ * "Previous portfolios": the earlier versions of this site drift sideways in a loop, two in view at a time.
+ * Hovering (or tabbing into) it stops the drift. The list is drawn twice so the loop has no seam.
+ */
+export function Journey() {
+  return (
+    <section id="journey" aria-labelledby="journey-title" className={styles.journey}>
+      <p className={styles.label}>Journey</p>
+      <h2 id="journey-title" className={styles.heading}>Previous portfolios</h2>
+      <div className={styles.window}>
+        <ul className={styles.track}>
+          {[false, true].map((copy) => EDITIONS.map((e, i) => <Slide key={`${copy}-${e.url}`} index={i} copy={copy} />))}
+        </ul>
+      </div>
+    </section>
+  );
+}

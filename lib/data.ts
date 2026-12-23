@@ -221,3 +221,22 @@ export const SKILLS = [
 
 export const skillSlug = (name: string) =>
   name.toLowerCase().replace(/\+/g, 'p').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/**
+ * Earlier versions of this site, oldest first, in the "Previous portfolios" slideshow. `video` is a short looping
+ * screen recording of that site in public/videos/, cropped to the page (1280 × 634, no sound).
+ */
+export type Edition = { edition: string; url: string; video: string };
+
+export const EDITIONS: Edition[] = [
+  {
+    edition: 'v1',
+    url: 'https://chanellelegrandportfolio.up.railway.app',
+    video: '/videos/v1.mp4',
+  },
+  {
+    edition: 'v2',
+    url: 'https://editiontwo.up.railway.app',
+    video: '/videos/v2.mp4',
+  },
+];
