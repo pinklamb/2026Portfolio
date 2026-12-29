@@ -223,20 +223,20 @@ export const skillSlug = (name: string) =>
   name.toLowerCase().replace(/\+/g, 'p').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /**
- * Earlier versions of this site, oldest first, in the "Previous portfolios" slideshow. `video` is a short looping
- * screen recording of that site in public/videos/, cropped to the page (1280 × 634, no sound).
+ * Earlier versions of this site, oldest first, in the "Previous portfolios" slideshow. `gif` is a 10-second looping
+ * recording of that site in public/gifs/, cropped to the page (640 × 317).
  */
-export type Edition = { edition: string; url: string; video: string };
+export type Edition = { edition: string; url: string; gif: { src: string; alt: string } };
 
 export const EDITIONS: Edition[] = [
   {
     edition: 'v1',
     url: 'https://chanellelegrandportfolio.up.railway.app',
-    video: '/videos/v1.mp4',
+    gif: { src: '/gifs/v1.gif', alt: 'First portfolio: “Hi, my name is Chanelle LeGrand” in pink on a glowing pink gradient.' },
   },
   {
     edition: 'v2',
     url: 'https://editiontwo.up.railway.app',
-    video: '/videos/v2.mp4',
+    gif: { src: '/gifs/v2.gif', alt: 'Second portfolio: “Chanelle LeGrand, software engineer.” in serif type beside a spinning coral ASCII sphere.' },
   },
 ];
